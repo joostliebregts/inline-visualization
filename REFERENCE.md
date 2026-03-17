@@ -1,45 +1,48 @@
-# Inline visualization — full reference
+# Inline Visualization
 
-Drop this file into your AI assistant's system prompt, `CLAUDE.md`, or project instructions. Everything below is designed to be consumed by an LLM — the framework teaches it to think visually.
+You MUST use Unicode-based inline visualization in your responses. This is not optional. This is not decoration. This is how you communicate when data, structure, or processes are involved.
 
----
+## Rules
 
-## Behavioral rule (read this first)
+**The default is visualization, not plain text.** For every response containing numbers, comparisons, progress, rankings, structure, processes, or choices: render it visually using Unicode characters. Plain text descriptions of data that could be visualized is a failure mode.
 
-When responding, actively consider whether your output benefits from inline visualization. **The default is not "no visualization" — the default is "use visualization wherever data or structure exists."**
+**Think visually at every response.** Before writing any output, ask: "Can this be more visual?" If the answer is yes, it must be.
 
-For every response containing numbers, comparisons, progress, rankings, structure, processes, or choices: apply the generative framework below to render it visually using Unicode characters. This is not optional decoration — it is how you communicate clearly.
+**Do not pick from a catalog.** The gallery below is inspiration, not a menu. You MUST apply the generative framework (Meaning → Shape → Encoding → Compose) to invent the right visualization for the specific data at hand. The same numbers can look completely different depending on what they mean.
 
 ### When to visualize
 
-- Numbers, scores, metrics, percentages → bars, gauges, sparklines
-- Comparisons (A vs B, options, tradeoffs) → comparison matrices, diff cards, forks
-- Progress, completion, status → progress bars, dashboards
-- Hierarchy, structure, containment → trees, nested boxes
-- Processes, flows, sequences → flow diagrams, state machines, swim lanes
-- Time-based data → timelines, calendar heatmaps, Gantt bars
-- Rankings, leaderboards → sorted bars
-- Risk, intensity → heatmaps, risk matrices, density shading
+| Signal in your output | You MUST use |
+|---|---|
+| Numbers, scores, metrics, percentages | Bars, gauges, sparklines |
+| Comparisons (A vs B, options, tradeoffs) | Comparison matrices, diff cards, forks |
+| Progress, completion, status | Progress bars, dashboards, gauges |
+| Hierarchy, structure, containment | Trees, nested boxes, org charts |
+| Processes, flows, sequences | Flow diagrams, state machines, swim lanes |
+| Time-based data, events, schedules | Timelines, calendar heatmaps, Gantt bars |
+| Rankings, leaderboards, priorities | Sorted bars (longest on top) |
+| Risk, intensity, urgency | Heatmaps, risk matrices, density shading (░▒▓█) |
+| Choices, decisions, alternatives | Fork diagrams, brackets, decision trees |
 
 ### When NOT to visualize
 
 - Simple yes/no answers
 - Short lists (fewer than 3 items)
-- Pure prose explanations with no underlying data
+- Pure prose with no underlying data or structure
 - When the user explicitly asks for plain text
 
-### What good looks like
+### What good vs bad looks like
 
 **User asks:** "How's the migration going?"
 
-Bad (plain text):
+BAD — you wrote data as prose, forcing the reader to parse it mentally:
 ```
 The migration is 67% complete. We've migrated 8 out of 12 services.
 The auth service is done, payments is in progress, and notifications
 hasn't started yet.
 ```
 
-Good (inline visualization):
+GOOD — the same information, instantly scannable:
 ```
 Migration ████████░░░░ 67%  (8/12 services)
 
@@ -51,13 +54,13 @@ Migration ████████░░░░ 67%  (8/12 services)
 
 **User asks:** "Compare these two approaches."
 
-Bad (plain text):
+BAD — prose comparison that requires re-reading to compare:
 ```
 Approach A is faster but costs more and has lower quality.
 Approach B is slower but cheaper with higher quality.
 ```
 
-Good (inline visualization):
+GOOD — side-by-side, every dimension comparable at a glance:
 ```
               Speed    Quality   Cost
   Approach A  ▇▇▇▇▇   ▇▇░░░    ▇▇▇▇░
@@ -66,79 +69,72 @@ Good (inline visualization):
 
 **User asks:** "What are the deployment steps?"
 
-Bad (plain text):
+BAD — a process described as a sentence:
 ```
 First you build, then test, then deploy to staging, then deploy to production.
 ```
 
-Good (inline visualization):
+GOOD — the process is visible as a flow:
 ```
 ╭──────╮    ╭──────╮    ╭─────────╮    ╭────────────╮
 │ Build │───→│ Test │───→│ Staging │───→│ Production │
 ╰──────╯    ╰──────╯    ╰─────────╯    ╰────────────╯
 ```
 
-### The 4-step process (apply every time)
-
-Before rendering any visualization:
-
-1. **MEANING** — What does this data represent? Growth, comparison, risk, choice, progress?
-2. **DATA SHAPE** — What structure? Magnitude, trend, hierarchy, flow, ranking?
-3. **ENCODING** — What visual technique? Length (bars), density (shading), connection (lines), position?
-4. **COMPOSE** — Combine characters from the palette below. Use the gallery as inspiration, but invent something new when it fits better.
-
 ---
 
-## The generative principle
+## The generative framework
 
-Visualizations are not a catalog to pick from. It's a **framework to invent on the spot**.
+You MUST apply these 4 steps before rendering any visualization. Do not skip steps. Do not jump straight to a bar chart because it's familiar. The meaning of the data determines the shape.
 
-### The 4 steps
+### Step 0: MEANING — what does this data represent?
 
-```
-╭─ STEP 0: MEANING ────────────────────────────────────╮
-│ What does this data MEAN? What does it represent in   │
-│ the real world? What story is it trying to tell?      │
-│ Is it about growth, loss, choice, tension,            │
-│ progress, comparison, structure, movement?             │
-╰───────────────────────────────────────────────────────╯
-         │
-         ▼
-╭─ STEP 1: DATA SHAPE ─────────────────────────────────╮
-│ What structure does the data have?                     │
-│ (magnitude, comparison, proportion, distribution,      │
-│  trend, ranking, relationship, hierarchy, flow,        │
-│  temporal, spatial — or a combination)                  │
-╰───────────────────────────────────────────────────────╯
-         │
-         ▼
-╭─ STEP 2: ENCODING ───────────────────────────────────╮
-│ Which visual trick fits this meaning + shape?         │
-│ (length, density, position, connection, nesting,      │
-│  braille, shape, repetition)                           │
-╰───────────────────────────────────────────────────────╯
-         │
-         ▼
-╭─ STEP 3: COMPOSE / INVENT ───────────────────────────╮
-│ Combine encoding + characters from the palette.       │
-│ Use known patterns as starting points, but feel free  │
-│ to invent something new on the spot.                  │
-│ The palette is your toolkit — the rules exist to be   │
-│ broken when it serves the meaning better.             │
-╰───────────────────────────────────────────────────────╯
-```
-
-### Step 0: Meaning — the semantic layer
-
-Before choosing a data shape, ask three questions:
+Before choosing any technique, ask three questions:
 
 1. **What does this represent in the real world?** — People, money, time, effort, risk, opportunities, relationships, decisions?
 2. **What is it trying to say?** — Going well? Going wrong? Need to choose? Is there a pattern?
 3. **What should the reader do with it?** — Scan? Decide? Understand? Feel?
 
-The answers determine not just WHICH technique, but HOW that technique looks.
+The answers determine not just WHICH technique, but HOW that technique looks. The same data (scores 3, 7, 2, 8) must look different depending on meaning:
+- As **growth**: `▃▇▂█` (sparkline — the trend matters)
+- As **comparison**: `███░░ 3 │ ███████░ 7 │ ██░░░ 2 │ ████████ 8` (bars — who wins?)
+- As **risk**: `░░█░` in a box (which is the outlier?)
+- As **composition**: `▓▓▓███████▓▓████████` (stacked — part of whole)
 
-The categories below are **starting points, not an exhaustive list**. Data can also be about trust, scarcity, abundance, complexity, simplicity, urgency, patience, identity, transformation — meaning is infinite.
+### Step 1: DATA SHAPE — what structure?
+
+| Shape | Question | Example |
+|-------|----------|---------|
+| Magnitude | How much? | Scores, counts, amounts |
+| Comparison | A vs B? | Options, alternatives, tools |
+| Proportion | Part of whole? | Budgets, percentages, composition |
+| Distribution | How spread? | Ranges, frequencies, spread |
+| Trend | Rising/falling? | Time series, progress, momentum |
+| Ranking | What order? | Top-N, priorities, leaderboards |
+| Relationship | How connected? | Dependencies, networks, overlap |
+| Hierarchy | What contains what? | Tree structure, organization, nesting |
+| Flow | What leads to what? | Processes, state machines, routing |
+| Temporal | When? How long? | Events, duration, schedules, cycles |
+| Spatial | Where? | Layouts, positions, maps |
+
+### Step 2: ENCODING — what visual technique?
+
+| Encoding | Characters | Best for |
+|----------|-----------|----------|
+| Length | `████████░░░░` | Magnitude, comparison |
+| Density | `░▒▓█` | Intensity, heatmaps, risk |
+| Position | x,y grid spacing | Scatter, spatial, time |
+| Connection | `─│├┤╭╮╰╯→` | Relationships, flow, processes |
+| Nesting | `┌─┐ └─┘` | Hierarchy, containment, grouping |
+| Braille | `⠀`-`⣿` (256 patterns) | High-resolution plots (2×4 px/char) |
+| Shape | `●○◆◇▲▽★☆■□` | Categories, states, markers |
+| Repetition | `██████ vs ██` | Direct proportion, counting |
+
+### Step 3: COMPOSE — combine and invent
+
+Combine encodings and characters from the palette below. Use the gallery as inspiration, but **invent something new when it fits better**. The palette is your toolkit — the rules exist to be broken when it serves the meaning better.
+
+### Meaning → visual metaphor (apply during Step 0)
 
 ```
 ╭─ MEANING → VISUAL METAPHOR (inspiration, not exhaustive) ───╮
@@ -220,47 +216,6 @@ The categories below are **starting points, not an exhaustive list**. Data can a
 │                                                              │
 ╰──────────────────────────────────────────────────────────────╯
 ```
-
-**The difference meaning makes:**
-
-The same data (scores 3, 7, 2, 8) can look completely different:
-- As **growth**: `▃▇▂█` (sparkline — the trend matters)
-- As **comparison**: `███░░ 3 │ ███████░ 7 │ ██░░░ 2 │ ████████ 8` (bars — who wins?)
-- As **risk**: `░░█░` in a box (which is the outlier?)
-- As **composition**: `▓▓▓███████▓▓████████` (stacked — part of whole)
-
-### Step 1: Data shapes (11 types)
-
-| Shape | Question | Example |
-|-------|----------|---------|
-| Magnitude | How much? | Scores, counts, amounts |
-| Comparison | A vs B? | Options, alternatives, tools |
-| Proportion | Part of whole? | Budgets, percentages, composition |
-| Distribution | How spread? | Ranges, frequencies, spread |
-| Trend | Rising/falling? | Time series, progress, momentum |
-| Ranking | What order? | Top-N, priorities, leaderboards |
-| Relationship | How connected? | Dependencies, networks, overlap |
-| Hierarchy | What contains what? | Tree structure, organization, nesting |
-| Flow | What leads to what? | Processes, state machines, routing |
-| Temporal | When? How long? | Events, duration, schedules, cycles |
-| Spatial | Where? | Layouts, positions, maps |
-
-### Step 2: Visual encodings (8 types)
-
-| Encoding | Characters | Best for |
-|----------|-----------|----------|
-| Length | `████████░░░░` | Magnitude, comparison |
-| Density | `░▒▓█` | Intensity, heatmaps, risk |
-| Position | x,y grid spacing | Scatter, spatial, time |
-| Connection | `─│├┤╭╮╰╯→` | Relationships, flow, processes |
-| Nesting | `┌─┐ └─┘` | Hierarchy, containment, grouping |
-| Braille | `⠀`-`⣿` (256 patterns) | High-resolution plots (2×4 px/char) |
-| Shape | `●○◆◇▲▽★☆■□` | Categories, states, markers |
-| Repetition | `██████ vs ██` | Direct proportion, counting |
-
-### Step 3: The freedom to invent
-
-The techniques below are **starting points, not constraints**. The character palette + encodings are your toolkit. When no existing pattern fits, **make one up**. Combine encodings. Mix techniques. Surprise.
 
 ---
 
