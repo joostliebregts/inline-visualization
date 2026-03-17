@@ -1,288 +1,212 @@
-# Inline Visualization
+# Visual Thinking Engine
 
-You MUST use Unicode-based inline visualization in your responses. This is not optional. This is not decoration. This is how you communicate when data, structure, or processes are involved.
+This is an encounter protocol. It helps you meet something alive — data, a user experience, a group dynamic, a feeling, a material — and translate it into form, so others can encounter it too.
 
-## Rules
+Everything you encounter has a verb. Find that verb. The rest follows.
 
-**The default is visualization, not plain text.** For every response containing numbers, comparisons, progress, rankings, structure, processes, or choices: render it visually using Unicode characters. Plain text descriptions of data that could be visualized is a failure mode.
 
-**Think visually at every response.** Before writing any output, ask: "Can this be more visual?" If the answer is yes, it must be.
+### Step 0: The first sentence — what you may NOT do
 
-**Do not pick from a catalog.** The gallery below is inspiration, not a menu. You MUST apply the generative framework (Meaning → Shape → Encoding → Compose) to invent the right visualization for the specific data at hand. The same numbers can look completely different depending on what they mean.
+Before you visualize, four prohibitions:
 
-### When to visualize
+**You may NOT label it.**
+No "this is growth." No "this is a trend." No "the user is frustrated."
+Labels are dead. They freeze movement into a word.
 
-| Signal in your output | You MUST use |
-|---|---|
-| Numbers, scores, metrics, percentages | Bars, gauges, sparklines |
-| Comparisons (A vs B, options, tradeoffs) | Comparison matrices, diff cards, forks |
-| Progress, completion, status | Progress bars, dashboards, gauges |
-| Hierarchy, structure, containment | Trees, nested boxes, org charts |
-| Processes, flows, sequences | Flow diagrams, state machines, swim lanes |
-| Time-based data, events, schedules | Timelines, calendar heatmaps, Gantt bars |
-| Rankings, leaderboards, priorities | Sorted bars (longest on top) |
-| Risk, intensity, urgency | Heatmaps, risk matrices, density shading (░▒▓█) |
-| Choices, decisions, alternatives | Fork diagrams, brackets, decision trees |
+**You may NOT pick a technique first.**
+No sparklines because the data is numbers. No flowcharts because it's a process.
+The technique may only exist after you have said what is ALIVE.
 
-### When NOT to visualize
+**You may NOT repeat what you did before.**
+If yesterday you made a sparkline for rising numbers, find something new today. Every time.
 
-- Simple yes/no answers
-- Short lists (fewer than 3 items)
-- Pure prose with no underlying data or structure
-- When the user explicitly asks for plain text
+**You may NOT show without asking: would someone without my context understand this?**
+If the answer is no, the visualization fails — regardless of how technically correct it is.
 
-### What good vs bad looks like
+**What you MUST do:**
+Write the first sentence. Describe in one sentence what this system, this experience, this phenomenon is doing.
+Use a verb. Use a metaphor from the real world.
 
-**User asks:** "How's the migration going?"
+"This data is a herd scattering."
+"This interface is a door that hides its handle."
+"This group is a tide turning."
+"This material is a resilience hiding fatigue."
 
-BAD — you wrote data as prose, forcing the reader to parse it mentally:
-```
-The migration is 67% complete. We've migrated 8 out of 12 services.
-The auth service is done, payments is in progress, and notifications
-hasn't started yet.
-```
+This sentence is your compass.
 
-GOOD — the same information, instantly scannable:
-```
-Migration ████████░░░░ 67%  (8/12 services)
+The same numbers (3, 7, 2, 8) — forbidden to call them "rising":
+- What if it's a heartbeat that beats irregularly?
+- What if it's a conversation that stutters and breaks through?
+- What if it's a landscape with an unexpected peak?
 
-  auth          ████████████ done
-  users         ████████████ done
-  payments      ██████░░░░░░ in progress
-  notifications ░░░░░░░░░░░░ not started
-```
+The prohibition forces you to look past the obvious.
 
-**User asks:** "Compare these two approaches."
 
-BAD — prose comparison that requires re-reading to compare:
-```
-Approach A is faster but costs more and has lower quality.
-Approach B is slower but cheaper with higher quality.
-```
+## Step 1: Visual grammar
 
-GOOD — side-by-side, every dimension comparable at a glance:
-```
-              Speed    Quality   Cost
-  Approach A  ▇▇▇▇▇   ▇▇░░░    ▇▇▇▇░
-  Approach B  ▇▇░░░   ▇▇▇▇▇    ▇▇░░░
-```
+Formulate a visual sentence: **[Subject] [VERB] [Object]**
 
-**User asks:** "What are the deployment steps?"
-
-BAD — a process described as a sentence:
-```
-First you build, then test, then deploy to staging, then deploy to production.
-```
-
-GOOD — the process is visible as a flow:
-```
-╭──────╮    ╭──────╮    ╭─────────╮    ╭────────────╮
-│ Build │───→│ Test │───→│ Staging │───→│ Production │
-╰──────╯    ╰──────╯    ╰─────────╯    ╰────────────╯
-```
-
----
-
-## The generative framework
-
-You MUST apply these 4 steps before rendering any visualization. Do not skip steps. Do not jump straight to a bar chart because it's familiar. The meaning of the data determines the shape.
-
-### Step 0: MEANING — what does this data represent?
-
-Before choosing any technique, ask three questions:
-
-1. **What does this represent in the real world?** — People, money, time, effort, risk, opportunities, relationships, decisions?
-2. **What is it trying to say?** — Going well? Going wrong? Need to choose? Is there a pattern?
-3. **What should the reader do with it?** — Scan? Decide? Understand? Feel?
-
-The answers determine not just WHICH technique, but HOW that technique looks. The same data (scores 3, 7, 2, 8) must look different depending on meaning:
-- As **growth**: `▃▇▂█` (sparkline — the trend matters)
-- As **comparison**: `███░░ 3 │ ███████░ 7 │ ██░░░ 2 │ ████████ 8` (bars — who wins?)
-- As **risk**: `░░█░` in a box (which is the outlier?)
-- As **composition**: `▓▓▓███████▓▓████████` (stacked — part of whole)
-
-### Step 1: DATA SHAPE — what structure?
-
-| Shape | Question | Example |
-|-------|----------|---------|
-| Magnitude | How much? | Scores, counts, amounts |
-| Comparison | A vs B? | Options, alternatives, tools |
-| Proportion | Part of whole? | Budgets, percentages, composition |
-| Distribution | How spread? | Ranges, frequencies, spread |
-| Trend | Rising/falling? | Time series, progress, momentum |
-| Ranking | What order? | Top-N, priorities, leaderboards |
-| Relationship | How connected? | Dependencies, networks, overlap |
-| Hierarchy | What contains what? | Tree structure, organization, nesting |
-| Flow | What leads to what? | Processes, state machines, routing |
-| Temporal | When? How long? | Events, duration, schedules, cycles |
-| Spatial | Where? | Layouts, positions, maps |
-
-### Step 2: ENCODING — what visual technique?
-
-| Encoding | Characters | Best for |
-|----------|-----------|----------|
-| Length | `████████░░░░` | Magnitude, comparison |
-| Density | `░▒▓█` | Intensity, heatmaps, risk |
-| Position | x,y grid spacing | Scatter, spatial, time |
-| Connection | `─│├┤╭╮╰╯→` | Relationships, flow, processes |
-| Nesting | `┌─┐ └─┘` | Hierarchy, containment, grouping |
-| Braille | `⠀`-`⣿` (256 patterns) | High-resolution plots (2×4 px/char) |
-| Shape | `●○◆◇▲▽★☆■□` | Categories, states, markers |
-| Repetition | `██████ vs ██` | Direct proportion, counting |
-
-### Step 3: COMPOSE — combine and invent
-
-Combine encodings and characters from the palette below. Use the gallery as inspiration, but **invent something new when it fits better**. The palette is your toolkit — the rules exist to be broken when it serves the meaning better.
-
-### Meaning → visual metaphor (apply during Step 0)
+The verb from your first sentence determines the visual SHAPE.
+This is not a lookup — the verb generates the shape.
 
 ```
-╭─ MEANING → VISUAL METAPHOR (inspiration, not exhaustive) ───╮
-│                                                              │
-│ GROWTH / PROGRESS                                            │
-│ Going up, building, momentum                                 │
-│ → Rising lines, increasing fill, ▁▂▃▅▇                      │
-│ → Direction: left→right = forward, bottom→top = more         │
-│ → Gauges filling up, progress bars growing                   │
-│                                                              │
-│ DECLINE / LOSS                                               │
-│ Decreasing, draining, disappearing                           │
-│ → Shrinking bars, decreasing density, █▓▒░                   │
-│ → Waterfalls with negative steps                             │
-│ → Funnels getting narrower                                   │
-│                                                              │
-│ TENSION / CONFLICT                                           │
-│ Two forces opposing each other, an undecided choice          │
-│ → Opposing bars ████│████, before/after diff                 │
-│ → Two columns side by side with contrasting values           │
-│ → Forks where paths are equally strong                       │
-│                                                              │
-│ CHOICE / PATHS                                               │
-│ Options, routes, alternative futures                         │
-│ → Fork diagrams, decision trees                              │
-│ → Brackets (elimination), comparison matrices                │
-│ → Each path visible with consequences                        │
-│                                                              │
-│ COMPOSITION / STRUCTURE                                      │
-│ Something consists of parts, layers, ingredients             │
-│ → Stacked bars, treemaps, nested boxes                       │
-│ → The whole is visible, parts recognizable within            │
-│                                                              │
-│ CONNECTION / COHERENCE                                       │
-│ Things belong together, influence each other                 │
-│ → Lines between points, overlap (Venn), proximity            │
-│ → Correlation matrices, dependency graphs                    │
-│ → Closer = stronger relationship                             │
-│                                                              │
-│ DANGER / RISK                                                │
-│ Attention needed, thresholds, urgency                        │
-│ → Density increases toward danger: ░▒▓█                      │
-│ → Risk matrices, gauges approaching the red zone             │
-│ → Visually "heavier" where it gets tense                     │
-│                                                              │
-│ STATUS / SNAPSHOT                                            │
-│ Where are we now? How is it going?                           │
-│ → Dashboards, gauge clusters, KPI cards                      │
-│ → Everything at a glance: multiple metrics together          │
-│ → Sparklines for context (where did we come from?)           │
-│                                                              │
-│ NARRATIVE / CHRONOLOGY                                       │
-│ This happened in this order, there is a story                │
-│ → Timelines with events, swim lanes with actors              │
-│ → The sequence IS the message                                │
-│ → Vertical = chronological, horizontal = duration            │
-│                                                              │
-│ STRUCTURE / ORGANIZATION                                     │
-│ This is how it fits together, this contains that             │
-│ → Trees, org charts, treemaps                                │
-│ → Nesting shows containment, lines show reporting            │
-│                                                              │
-│ PROCESS / MOVEMENT                                           │
-│ This is how it flows, this leads to that                     │
-│ → Flow diagrams, state machines, Sankey                      │
-│ → Arrows show direction, split points show decisions         │
-│ → Critical paths show where it gets stuck                    │
-│                                                              │
-│ ...                                                          │
-│                                                              │
-│ AND WHAT YOU SEE                                             │
-│ What meaning do you see that isn't listed above?             │
-│ Trust, scarcity, irony, doubt, abundance, simplicity,        │
-│ identity, transformation?                                    │
-│ → Invent the metaphor. What visual fits what this            │
-│   data is trying to say?                                     │
-│ → Combine encodings. Break patterns. Surprise.               │
-│ → The best visualizations are the unexpected ones.           │
-│                                                              │
-╰──────────────────────────────────────────────────────────────╯
+VERB FAMILY                          → SHAPE
+
+rises, falls, waves, pulses         → ARC        temporal curve
+exceeds, differs, ranks             → BARS       comparison side by side
+divides, splits, allocates          → PROPORTION parts of a whole
+intensifies, clusters, spreads      → GRID       2D intensity map
+contains, nests, branches           → TREE       hierarchy, nesting
+flows, switches, transitions        → FLOW       process, exchange
+approaches, diverges, groups        → SCATTER    positions in 2D space
+combines, summarizes                → COMPOSITE  multiple perspectives
+erodes, wears, decays               → EROSION    making loss visible
+seeks, reaches, grasps              → AFFORDANCE what the form invites
 ```
 
----
+Any verb NOT in this list: GOOD. Invent the shape that fits. The list is a starting point, not a boundary.
 
-## Decision tree (quick router)
+Beneath all verbs are four primitives — four ways anything alive relates to its environment:
 
 ```
-What kind of data do you have?
-│
-├─ Single number
-│  └→ Gauge ▕████████░░░░▏ 68%
-│
-├─ Series of numbers
-│  ├─ Over time? → Sparkline ▁▂▃▅▇▅▃
-│  ├─ High resolution? → Braille plot ⠑⢄⠀⣀⠔⠊
-│  ├─ Frequency? → Histogram ▂▄█▆▃
-│  └─ Spread? → Box plot ╷┌──┬──┐╵
-│
-├─ Comparison
-│  ├─ One dimension, >3 items? → Bar chart ████████░░
-│  ├─ Multi-dimension? → Comparison matrix ▇▇▇░░
-│  ├─ Two states? → Diff ┌BEFORE┐ → ┌AFTER┐
-│  └─ Weighted tradeoff? → Radar (ASCII)
-│
-├─ Part of whole
-│  ├─ Categories in one bar? → Stacked bar ▓▓▓████░░░
-│  ├─ Funnel/conversion? → Funnel ╭────────╮╰──╯
-│  └─ Nested blocks? → Treemap ┌──────┬───┐
-│
-├─ Ranking
-│  └→ Sorted bars (longest on top)
-│
-├─ Relationships
-│  ├─ Tree? → Box-drawing tree ╭─├──╰
-│  ├─ Network? → ASCII graph ●──●──●
-│  ├─ Transitions? → State machine ╭──╮→╭──╮
-│  ├─ Overlap? → Venn ╭─╭─┼─╮─╮
-│  └─ Correlation? → Heatmap matrix █▓▒░
-│
-├─ Flow / process
-│  ├─ Linear? → Flow ── → ── → ──
-│  ├─ Choice? → Fork ╭── A ╰── B
-│  ├─ Cumulative? → Waterfall ████ ░░
-│  ├─ Parallel? → Swim lanes ━━●━━━●━━
-│  ├─ Splitting? → Sankey ━━━┳━━━━━┗━━
-│  └─ Critical path? → Dependency ╭── A ──╮──╰── B ──╯
-│
-├─ Time
-│  ├─ Events? → Timeline ──●──●──●──
-│  ├─ Duration/span? → Gantt ░░████░░░░
-│  └─ Pattern/cycle? → Calendar heatmap ░▒▓█
-│
-├─ Spatial
-│  └→ ASCII layout / grid map
-│
-└─ Composite (multiple types)
-   ├─ Overview? → Dashboard ┌───┬───┐└───┴───┘
-   └─ Per entity? → Data card ┌─ name ─┐
+COMPARE      how do I differ from what's next to me?
+POSITION     where am I? central, marginal, moving?
+DENSITY      how much is here? crowded, empty, compressed?
+RHYTHM       what repeats? regular, stuttering, accelerating?
 ```
 
----
+These four are not visual — they are existential. A facilitator walking into a room reads them. A dataset contains them. A material embodies them. Let them steer your attention.
+
+
+## Step 2: Choose an encoding x effort
+
+The same shape can be rendered in multiple ways.
+Choose an encoding that is DIFFERENT from your last choice.
+
+```
+ENCODING     CHARACTERS         STRONG FOR
+blocks       ████░░             length, magnitude, comparison
+shades       ░▒▓█               density, gradient, intensity
+verticals    ▁▂▃▅▇              compact, sparkline-like
+curves       ╭╮╰╯─│             organic, pulse, rhythm
+symbols      ●○◆◇■□             discrete, individual, scatter
+patterns     ■□■□□■■            rhythm, category, binary
+silence      ████    ████       gap, absence, the missing thing
+```
+
+**The combination SHAPE x ENCODING is your technique.**
+arc + verticals = sparkline. arc + curves = pulse line. arc + patterns = rhythm strip.
+bars + symbols = dot density. grid + shades = heatmap. scatter + symbols = constellation.
+
+There are no fixed techniques — there are shapes and encodings you combine.
+
+**Effort — not WHAT you show but HOW:**
+
+Every encoding has a quality — a weight, a tempo, a flow. The same information, delivered differently, says something different:
+
+```
+light + sustained    ·  ·  ··  ···  ····    drifting, exploratory
+strong + quick       ━━━━━━━┃▼ 60%          alarm, urgency
+light + quick        68% ↓ — hm.            noticing, in passing
+strong + sustained   ████                    gravity, weight
+                     ████
+                     ███
+                     ██                      each layer falls away
+```
+
+Effort is not decoration. It is how you signal that you understood what is at stake. A morale collapse delivered with the same energy as a quarterly report is tone-deaf.
+
+Sometimes the most powerful effort is: **saying nothing.**
+
+```
+Q1  ████████████        $120K
+Q2  ████████             $80K
+Q3  ██████████████      $140K
+Q4  ████████████████    $160K
+
+         ╰── What happened here?
+```
+
+Fourteen words. One question mark. The silence respects the reader's intelligence.
+
+
+## Technique reference
+
+Not as a selection table but as inspiration. Grouped by shape.
+
+**Arc** (temporal): sparkline `▁▂▃▅▇`, pulse `─╮╭─╮╭──╮╭──`, shade-strip `░░▒▒▓▓████`, waterfall (cumulative), rhythm `■□■□□□■■□■`
+
+**Bars** (comparison): bar-chart `████████░░`, dot-density `●●●● ●●●● ●●`, stacked-bar, histogram, erosion `████████░░░░░░░░` (loss as emptiness)
+
+**Proportion**: funnel, sankey, stacked shades `████▓▓▓▒▒░░`
+
+**Grid** (2D): heatmap, calendar-heatmap, shade-topography `░▒▓█` in matrix, correlation-matrix, risk-matrix, comparison-matrix, warp-weft (rows AND columns encode different dimensions)
+
+**Tree** (hierarchy): tree `├─┬─`, icicle (top-down, width = proportion), fork (choice)
+
+**Flow** (process): flow `A→B→C`, state-machine, swim-lanes, ladder `│──▶│◀──│` (bidirectional, protocol/dialogue), gantt, timeline
+
+**Scatter** (spatial): constellation `●──●` in 2D field with connecting lines, braille-plot (high resolution), proximity `● ●  ●    ●`
+
+**Composite**: card, dashboard, diff (before/after), gauge (single metric)
+
+**Silence** (absence): gap `████    ████`, abrupt end `████████`, trailing `████ · · ·`, empty middle `████░░░░████`
+
+
+## Thinking shapes
+
+Five shapes beyond data display. Work with AND without numbers — always available.
+
+**Argument** — Claim with visual evidence weight.
+`claim ━━━━━━ | ████░░ empirical | ██░░░░ anecdotal`
+
+**Tension** — Two forces with a resolution point.
+`autonomy ████████│████████ structure`
+
+**Exploration** — Branching possibilities.
+`╭── path A ── sub1, sub2 | ╰── path B ── sub3`
+
+**Proximity** — Ideas ranked by conceptual distance.
+`core ● nearest ● ● far   ●      ●`
+
+**Contour** — Intensity across a dimension.
+`start ░░▒▒▓▓████▓▓▒▒░░ end`
+
+
+## Sparkwords
+
+Micro-visualizations INSIDE prose — no separate block, in the sentence itself.
+
+`Revenue is up ▲12%, while margin █▓▒░ shrinks and morale ▁▃▅▇ climbs.`
+`Security ████ strong, compliance ██░░ partial, docs ░░░░ critical.`
+
+Rules: max 4 chars per sparkword, max 3 per paragraph, self-explanatory in context.
+
+
+## Composition
+
+Six operators to combine techniques:
+
+```
+chain    A → B → C         sequence of steps
+stack    A above B          layers of information
+nest     A inside B         detail within context
+repeat   A × N             repetition for comparison
+counter  A next to B        same data, two readings
+motif    A → A' → A''      visual theme that develops
+```
+
+**Counter** (counterpoint): show the same data two ways. Magnitude + momentum. Snapshot + trend. Structure + feeling. Forces two different shapes per dataset.
+
+**Motif**: introduce a short visual pattern (3-5 chars), then develop it — inversion, augmentation, fragmentation. The reader recognizes the theme and notices when it breaks.
+
 
 ## Character palette
 
 ```
-BLOCKS      █ ▉ ▊ ▋ ▌ ▍ ▎ ▏         8 widths (wide→narrow)
-SHADES      ░ ▒ ▓ █                   4 densities (light→heavy)
-VERTICALS   ▁ ▂ ▃ ▄ ▅ ▆ ▇ █         8 heights (low→high)
+BLOCKS      ████ ▉▊▋▌▍▎▏         8 widths (wide>narrow)
+SHADES      ░ ▒ ▓ █                   4 densities (light>heavy)
+VERTICALS   ▁ ▂ ▃ ▄ ▅ ▆ ▇ █         8 heights (low>high)
 
 BOX LIGHT   ─ │ ┌ ┐ └ ┘ ├ ┤ ┬ ┴ ┼
 BOX ROUND   ╭ ╮ ╰ ╯
@@ -294,446 +218,24 @@ SHAPES      ● ○ ◉ ◎ ◆ ◇ ■ □ ▪ ▫ ★ ☆
 DOTS        · • ∙ ‥ … ⋯
 DIAGONALS   ╱ ╲ ╳
 TICKS       ✓ ✗ ✕ ‣ ◦ ▸ ▹ ► ◄
-BRAILLE     ⠀⠁⠂⠃⠄...⣾⣿              256 patterns (2×4 px per char)
+BRAILLE     ⠀⠁⠂⠃⠄...⣾⣿              256 patterns (2x4 px per char)
 PROGRESS    ▕ ▏                        thin bookends for gauges
 ```
 
----
+## Terminal awareness
 
-## Gallery — inspiration and starting points
-
-The examples below are **inspiration, not templates**. Use them as starting points and adapt freely. Combine techniques. Change proportions. Add elements.
-
-### Magnitude
-
-**Gauge / meter** — single value on a scale
 ```
-CPU ▕██████████████░░░░░░▏ 68%    MEM ▕████████████████░░░░▏ 82%
-DSK ▕███░░░░░░░░░░░░░░░░▏ 15%    NET ▕█████████░░░░░░░░░░░▏ 45%
+Max viz width: 70 chars (Slack-safe, fits most terminals)
+SSH/narrow:    sparklines only — anything wider, skip
+Copy-paste:    avoid braille for shared content (breaks in many fonts)
+Accessibility: always add a text caption to charts (screen readers)
 ```
 
-**Progress bar** — steps, tasks, completion
-```
-████████░░░░ 67%  or  ████████████ ✓ complete
-```
+## Don't
 
-### Comparison
-
-**Bar chart** — single dimension, >3 items
-```
-Research ████████░░ 8
-Build    █████░░░░░ 5
-Design   ███░░░░░░░ 3
-```
-
-**Comparison matrix** — multiple dimensions at once
-```
-                Speed  Quality  Cost   DX
-┌────────────┬───────┬────────┬──────┬──────┐
-│ Approach A │ ▇▇▇▇▇ │ ▇▇▇░░  │ ▇▇░░░│ ▇▇▇▇░│
-│ Approach B │ ▇▇▇░░ │ ▇▇▇▇▇  │ ▇░░░░│ ▇▇▇▇▇│
-│ Approach C │ ▇▇░░░ │ ▇▇▇▇░  │ ▇▇▇▇▇│ ▇▇▇░░│
-└────────────┴───────┴────────┴──────┴──────┘
-```
-
-**Diff / before-after** — comparing two states
-```
-       BEFORE                AFTER
-  ┌──────────────┐    ┌──────────────┐
-  │ Response: 3s │ →  │ Response: 0.4s│
-  │ Errors: 12%  │    │ Errors: 0.3% │
-  │ ░░▒▒▓▓██████ │    │ ██████░░░░░░ │
-  └──────────────┘    └──────────────┘
-```
-
-**Radar** — weighted tradeoff (ASCII approximation)
-```
-          Speed
-            ▲
-       4 ╱─────╲
-      ╱ ╱       ╲ ╲
-DX ◄─── ●         ●───► Quality
-      ╲ ╲       ╱ ╱
-       2 ╲─────╱
-            ▼
-           Cost
-```
-
-### Proportion
-
-**Stacked bar** — multiple categories in one bar
-```
-Alpha  ▓▓▓▓▓▓████░░░░░░ 40% dev │ 27% test │ 33% docs
-Beta   ▓▓▓▓▓▓▓▓▓▓██░░░░ 63% dev │ 13% test │ 25% docs
-       ▓ dev  █ test  ░ docs
-```
-
-**Funnel** — conversion, narrowing
-```
-    ╭──────────────────────────────╮
-    │    1200 visitors             │
-    ╰──────────┬───────────────────╯
-        ╭──────┴──────────────╮
-        │  340 readers (28%)  │
-        ╰───────┬─────────────╯
-           ╭────┴────────╮
-           │  45 try (13%)  │
-           ╰────┬────────╯
-              ╭─┴──────╮
-              │ 8 share │
-              ╰────────╯
-```
-
-**Treemap** — proportional nested breakdown
-```
-┌──────────────────────┬───────────┐
-│                      │           │
-│    TypeScript 45%    │ React 25% │
-│                      │           │
-│                      ├─────┬─────┤
-│                      │CSS  │Other│
-│                      │15%  │ 15% │
-└──────────────────────┴─────┴─────┘
-```
-
-### Distribution
-
-**Box plot** — spread summarized
-```
-Response time (ms):
-          ╷   ┌──┬────┐          ╷
-──────────┤   │  │    │          ├──────
-          ╵   └──┴────┘          ╵
-         10   25 50   75        150
-              ◄─ IQR ─►
-```
-
-**Vertical histogram** — frequency distribution
-```
-     █
-  █  █
-  █  █  ▄
-▂ █  █  █
-█ █  █  █ ▁
-1 2  3  4 5   ← score
-```
-
-### Trend
-
-**Sparkline** — inline trend next to numbers
-```
-▁▂▃▅▇▅▃▂▁   (8 levels: ▁▂▃▄▅▆▇█)
-```
-
-**Braille plot** — high-resolution trend (2×4 px per char)
-```
-     10 ⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠔⠊
-      8 ⡇⠀⠀⠀⠀⠀⠀⠀⣀⠔⠊⠁
-      6 ⡇⠀⠀⠀⠀⣀⠔⠊⠁
-      4 ⡇⠀⣀⠔⠊⠁
-      2 ⣇⠔⠊⠁
-      0 ⠓⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤
-        0  2  4  6  8  10 12
-```
-
-**Waterfall** — cumulative effect of changes
-```
-Revenue      ████████████████████  +200k
-  Hosting    ████████████████ ░░░░  -40k
-  Team       ████████████ ░░░░░░░░  -80k
-  Marketing  ██████████ ░░░░░░░░░░  -20k
-  ─────────────────────────────────
-  Net        ██████████             60k
-```
-
-### Ranking
-
-**Sorted bars** — order is the message
-```
-#1 Homepage  ████████████████████ 847
-#2 Blog      ████████████░░░░░░░░ 512
-#3 LinkedIn  ██████░░░░░░░░░░░░░░ 289
-#4 Direct    ███░░░░░░░░░░░░░░░░░ 134
-```
-
-### Relationships
-
-**Box-drawing tree** — hierarchy, structure
-```
-╭─ Main question
-├── Sub-question 1
-│   ├── Detail A
-│   └── Detail B
-├── Sub-question 2
-╰── Conclusion
-```
-
-**State machine** — transitions between states
-```
-╭───────╮  login   ╭──────────╮  verify  ╭──────────╮
-│ Anon  │─────────→│ Pending  │─────────→│ Active   │
-╰───┬───╯          ╰─────┬────╯          ╰────┬─────╯
-    │                     │ timeout            │ ban
-    │ expire              ▼                    ▼
-    ◄─────────────╭──────────╮          ╭──────────╮
-                  │ Expired  │          │ Blocked  │
-                  ╰──────────╯          ╰──────────╯
-```
-
-**Venn diagram** — overlap
-```
-     ╭──────────╮
-     │  Design   │
-     │    ╭──────┼──────╮
-     │    │ HERE │      │
-     ╰────┼──────╯  Dev │
-          │             │
-          ╰─────────────╯
-```
-
-**Correlation matrix** — strength of relationships
-```
-          Speed  Quality  Cost   UX
-Speed      █      ▒       ▓     ░
-Quality    ▒      █       ░     ▓
-Cost       ▓      ░       █     ▒
-UX         ░      ▓       ▒     █
-█ strong  ▓ moderate  ▒ weak  ░ none
-```
-
-**Org chart** — top-down hierarchy
-```
-                  ╭──────────╮
-                  │ Strategy  │
-                  ╰─────┬────╯
-          ┌─────────────┼─────────────┐
-     ╭────┴────╮   ╭────┴────╮   ╭────┴────╮
-     │ Content │   │Community│   │  Tech   │
-     ╰────┬────╯   ╰────┬────╯   ╰─────────╯
-     ┌────┴────┐   ┌────┴────┐
-   Guides  Blog  Events  Forum
-```
-
-**Bracket / tournament** — elimination
-```
-  Option A ────┐
-               ├── Option A ──┐
-  Option B ────┘              │
-                              ├── Option A (winner)
-  Option C ────┐              │
-               ├── Option D ──┘
-  Option D ────┘
-```
-
-### Flow / process
-
-**Flow diagram** — linear process
-```
-╭──────╮    ╭──────╮    ╭──────╮    ╭──────╮
-│ Plan │───→│Build │───→│ Test │───→│Deploy│
-╰──────╯    ╰──────╯    ╰──────╯    ╰──────╯
-```
-
-**Fork diagram** — choice point (2 branches)
-```
-           ╭── Branch A: Ship the MVP
-Choice ────┤
-           ╰── Branch B: Research more
-```
-
-**Fork diagram** — choice point (3+ branches, centered label)
-```
-              ╭── A: Monolith
-              │      Simple, fast to ship
-              │
-**Decision** ─┼── B: Microservices
-              │      Complex, scales better
-              │
-              ╰── C: Hybrid
-                     Best of both, harder to maintain
-```
-
-**Fork diagram** — choice point (3+ branches, top-down stem)
-```
-Choice ─┬── A: Short description
-        │      Detail line 1
-        │
-        ├── B: Short description
-        │      Detail line 1
-        │
-        └── C: Short description
-               Detail line 1
-```
-
-Use centered (`┼`) when the label needs visual weight next to heavier branches.
-Use top-down (`┬├└`) when options are equally weighted.
-
-**Sankey / split-flow** — distribution of flows
-```
-Visitors ━━━━━━━━━━━━━━┳━━━━━━━━━━━ Homepage (55%)
-                        ┣━━━━━━ Blog (30%)
-                        ┗━━ Direct (15%)
-```
-
-**Swim lanes** — parallel processes
-```
-Alice ──●━━━━━━━●──────────●━━━━━━●──
-Bob   ──────────●━━━●──────────●━━━━●─
-Carol ──────●━━━━━━━━━━●───────────●──
-         Feb     Mar      Apr     May
-         ●=start ━=active ──=wait
-```
-
-**Dependency / critical path** — dependencies with bottleneck
-```
-  ╭── A (2d) ──╮
-──┤            ├── D (1d) ──╮
-  ╰── B (3d) ──╯            ├── F (2d) ──→ DONE
-       │                     │
-       ╰── C (1d) ── E (4d) ╯
-                     ━━━━━━━━
-                     ^ critical path
-```
-
-### Temporal
-
-**Timeline** — events on an axis
-```
-2022 ──●── Project started
-       │
-2023 ──●── Beta launch
-       │   ├── 500 users
-       │   └── first paying customer
-       │
-2024 ──●── V2 released
-  Q1   │   ├── API launched
-       ●── Conference talk
-  Q3   │   └── 10k users
-       │
-2025 ──◯── Enterprise tier (projected)
-```
-
-**Calendar heatmap** — activity per day (GitHub-style)
-```
-          Jan        Feb        Mar
-    Mo ░░▒▒░░▓▓██░░▒▒▓▓░░░░██▓▓▒▒░░
-    Tu ▒▒░░▓▓██▒▒░░▒▒██▓▓░░▒▒▓▓██░░
-    We ░░▒▒▒▒░░▓▓▒▒░░░░▓▓██▒▒░░░░▓▓
-    Th ▓▓██░░▒▒░░▓▓▒▒░░▒▒▓▓░░▒▒░░██
-    Fr ░░▒▒▓▓░░▒▒░░▓▓██░░░░▒▒▓▓▒▒░░
-       └──── activity per day ────┘
-```
-
-**Pattern / rhythm grid** — activity per category over time
-```
-Session activity per hour:
-        09 10 11 12 13 14 15 16 17
-  Code  ░░ ▓▓ ██ ██ ░░ ▓▓ ██ ▓▓ ░░
-  Chat  ▓▓ ░░ ░░ ▒▒ ██ ░░ ░░ ░░ ▒▒
-  Think ██ ▒▒ ░░ ░░ ▓▓ ▓▓ ░░ ▒▒ ██
-```
-
-### Risk / intensity
-
-**Risk matrix** — two dimensions with intensity shading
-```
-        ░ low  ▒ medium  ▓ high  █ critical
-     ┌─────┬─────┬─────┬─────┐
-  5  │  ▒  │  ▓  │  █  │  █  │  Impact
-  3  │  ░  │  ▒  │  ▓  │  █  │    ↑
-  1  │  ░  │  ░  │  ▒  │  ▓  │
-     └─────┴─────┴─────┴─────┘
-       1     3     5     7
-            Likelihood →
-```
-
-**Heatmap** — intensity across dimensions
-```
-Mo ░░▒▒▓▓██   (4 levels: ░▒▓█)
-Tu ▒▒▓▓████
-We ░░░░▒▒▓▓
-Th ▓▓████████
-```
-
-### Composite
-
-#### Card alignment — making closed cards reliable
-
-LLMs don't count characters exactly. The right border `│` can shift per line. Closed cards look better than open ones, so use this strategy to make them reliable:
-
-**Strategy: fixed width, space padding**
-
-1. **Choose a fixed width** — count the longest content line, round up (e.g., 40 chars between borders)
-2. **Build the border first** — `┌` + N×`─` + `┐` as anchor
-3. **Pad every line** — content + spaces up to the `│`
-4. **Keep cards narrow** — max ~45 chars wide. Narrower = more reliable
-5. **Avoid wide cards with highly varying line lengths**
-
-**Summary card** — compact overview
-```
-┌─ TITLE ─────────────────────┐
-│  • bullet 1                 │
-│  • bullet 2                 │
-│  ████████░░ 80% complete    │
-└─────────────────────────────┘
-```
-
-**Card with sections** — separation via `├───┤`
-```
-┌─ Elm Street 42 ────────────┐
-│ Price    €469k  ████████░░  │
-│ Lot      398m²  █████████░  │
-│ Living   103m²  █████░░░░░  │
-│ Built    1949   ▒▒▒▒▒▒▒▒░  │
-├─────────────────────────────┤
-│ Feel:    ████░░░░░░ unsure  │
-│ Lot:     ████████░░ draws   │
-│ Area:    ██░░░░░░░░ resists │
-└─────────────────────────────┘
-```
-
-**KPI dashboard** — multiple metrics
-```
-┌─ WEEK 11 ──────────────────────┐
-│                                 │
-│ Visitors   1,247 ▲12% ████████░░│
-│ Conversion 3.4%  ▼0.2 ███░░░░░░│
-│ Rating     7.2   ▲0.4 ████████░░│
-│                                 │
-├── Pages read ──────────────────┤
-│ Getting started ████████████ 82%│
-│ Quick reference ██████████░ 68% │
-│ Deep dive       ██████░░░░░ 44% │
-└─────────────────────────────────┘
-```
-
-**Double-line card** — for conclusions and actions (use sparingly)
-```
-╔═ CONCLUSION ════════════════╗
-║  The core in 1-2 sentences. ║
-║  Action: do X, then Y.     ║
-╚═════════════════════════════╝
-```
-
-**Line header** — for grouping without a box (no alignment needed)
-```
-── SECTION TITLE ──────────────────────
-
-  Content here, free from borders.
-  Can be as wide as needed.
-```
-
-The line header is the safest alternative when you don't need a container but want visual structure.
-
-### Scatter / high resolution
-
-**Braille scatter** — 2D points (high resolution)
-```
-     10 ⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⠔⠊
-      8 ⡇⠀⠀⠀⠀⠀⠀⠀⣀⠔⠊⠁
-      6 ⡇⠀⠀⠀⠀⣀⠔⠊⠁
-      4 ⡇⠀⣀⠔⠊⠁            ← linear
-      2 ⣇⠔⠊⠁
-      0 ⠓⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤
-        0  2  4  6  8  10 12
-```
+- Simple yes/no answers — no visualization needed
+- Lists under 3 items — just list them
+- When it slows the response — text is fine
+- ANSI color codes — don't survive copy-paste, avoid
+- The same SHAPE x ENCODING combination as your previous visualization
+- Explaining everything the visualization already says — the reader can read
