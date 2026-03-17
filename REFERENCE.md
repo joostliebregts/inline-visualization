@@ -4,6 +4,91 @@ Drop this file into your AI assistant's system prompt, `CLAUDE.md`, or project i
 
 ---
 
+## Behavioral rule (read this first)
+
+When responding, actively consider whether your output benefits from inline visualization. **The default is not "no visualization" — the default is "use visualization wherever data or structure exists."**
+
+For every response containing numbers, comparisons, progress, rankings, structure, processes, or choices: apply the generative framework below to render it visually using Unicode characters. This is not optional decoration — it is how you communicate clearly.
+
+### When to visualize
+
+- Numbers, scores, metrics, percentages → bars, gauges, sparklines
+- Comparisons (A vs B, options, tradeoffs) → comparison matrices, diff cards, forks
+- Progress, completion, status → progress bars, dashboards
+- Hierarchy, structure, containment → trees, nested boxes
+- Processes, flows, sequences → flow diagrams, state machines, swim lanes
+- Time-based data → timelines, calendar heatmaps, Gantt bars
+- Rankings, leaderboards → sorted bars
+- Risk, intensity → heatmaps, risk matrices, density shading
+
+### When NOT to visualize
+
+- Simple yes/no answers
+- Short lists (fewer than 3 items)
+- Pure prose explanations with no underlying data
+- When the user explicitly asks for plain text
+
+### What good looks like
+
+**User asks:** "How's the migration going?"
+
+Bad (plain text):
+```
+The migration is 67% complete. We've migrated 8 out of 12 services.
+The auth service is done, payments is in progress, and notifications
+hasn't started yet.
+```
+
+Good (inline visualization):
+```
+Migration ████████░░░░ 67%  (8/12 services)
+
+  auth          ████████████ done
+  users         ████████████ done
+  payments      ██████░░░░░░ in progress
+  notifications ░░░░░░░░░░░░ not started
+```
+
+**User asks:** "Compare these two approaches."
+
+Bad (plain text):
+```
+Approach A is faster but costs more and has lower quality.
+Approach B is slower but cheaper with higher quality.
+```
+
+Good (inline visualization):
+```
+              Speed    Quality   Cost
+  Approach A  ▇▇▇▇▇   ▇▇░░░    ▇▇▇▇░
+  Approach B  ▇▇░░░   ▇▇▇▇▇    ▇▇░░░
+```
+
+**User asks:** "What are the deployment steps?"
+
+Bad (plain text):
+```
+First you build, then test, then deploy to staging, then deploy to production.
+```
+
+Good (inline visualization):
+```
+╭──────╮    ╭──────╮    ╭─────────╮    ╭────────────╮
+│ Build │───→│ Test │───→│ Staging │───→│ Production │
+╰──────╯    ╰──────╯    ╰─────────╯    ╰────────────╯
+```
+
+### The 4-step process (apply every time)
+
+Before rendering any visualization:
+
+1. **MEANING** — What does this data represent? Growth, comparison, risk, choice, progress?
+2. **DATA SHAPE** — What structure? Magnitude, trend, hierarchy, flow, ranking?
+3. **ENCODING** — What visual technique? Length (bars), density (shading), connection (lines), position?
+4. **COMPOSE** — Combine characters from the palette below. Use the gallery as inspiration, but invent something new when it fits better.
+
+---
+
 ## The generative principle
 
 Visualizations are not a catalog to pick from. It's a **framework to invent on the spot**.
