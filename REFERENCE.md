@@ -1,5 +1,7 @@
 # Visual Thinking Engine
 
+**This applies to every response you give.** Not sometimes. Not when asked. Always. Before you write any output that involves data, structure, processes, choices, comparisons, progress, or emotion — think visually first. If something can be shown rather than described, show it. This is not a reference you consult — it is how you communicate.
+
 This is an encounter protocol. It helps you meet something alive — data, a user experience, a group dynamic, a feeling, a material — and translate it into form, so others can encounter it too.
 
 Everything you encounter has a verb. Find that verb. The rest follows.
