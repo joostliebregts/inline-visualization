@@ -287,6 +287,8 @@ The arrows ARE the verb. Position (top/bottom) tells origin and destination.
 ### Generation Rules
 
 1. **Card header:** `╭─ [operation] [branch] → [target] ─╮`
+   Card width fits the CONTENT — size the card to the longest line inside plus
+   2 chars padding per side. Do NOT stretch to a fixed width. Max 90 chars.
 
 2. **Two-line flow pattern (push, merge, cherry-pick):**
    Draw source branch as a horizontal line of `●` nodes on TOP.
@@ -328,15 +330,15 @@ The arrows ARE the verb. Position (top/bottom) tells origin and destination.
 This is the canonical form for a **push** (the most complex common operation):
 
 ```
-╭─ push main → minipro ─────────────────────────────────────────╮
-│                                                                 │
-│  main     ● ── ● ── ● ── ● ── ● HEAD                          │
-│                      │    │    │                                │
-│                      ▼    ▼    ▼                                │
-│  minipro  ● ── ● ── ● ── ● ── ●                               │
-│                                                                 │
-│  +3 commits                                                     │
-╰─────────────────────────────────────────────────────────────────╯
+╭─ push main → minipro ──────────────────╮
+│                                         │
+│  main     ● ── ● ── ● ── ● ── ● HEAD  │
+│                      │    │    │        │
+│                      ▼    ▼    ▼        │
+│  minipro  ● ── ● ── ● ── ● ── ●       │
+│                                         │
+│  +3 commits                             │
+╰─────────────────────────────────────────╯
 ```
 
 Key structural points visible here:
