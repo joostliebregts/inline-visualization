@@ -227,7 +227,8 @@ PROGRESS    ▕ ▏                        thin bookends for gauges
 ## Terminal awareness
 
 ```
-Max viz width: 70 chars (Slack-safe, fits most terminals)
+Default:       card width fits CONTENT — no hard limit
+Shareable:     70 chars max when content will be copy-pasted (Slack, email, docs)
 SSH/narrow:    sparklines only — anything wider, skip
 Copy-paste:    avoid braille for shared content (breaks in many fonts)
 Accessibility: always add a text caption to charts (screen readers)
@@ -288,7 +289,7 @@ The arrows ARE the verb. Position (top/bottom) tells origin and destination.
 
 1. **Card header:** `╭─ [operation] [branch] → [target] ─╮`
    Card width fits the CONTENT — size the card to the longest line inside plus
-   2 chars padding per side. Do NOT stretch to a fixed width. Max 90 chars.
+   2 chars padding per side. Do NOT stretch to a fixed width. No hard limit.
 
 2. **Two-line flow pattern (push, merge, cherry-pick):**
    Draw source branch as a horizontal line of `●` nodes on TOP.
