@@ -241,3 +241,107 @@ Accessibility: always add a text caption to charts (screen readers)
 - ANSI color codes — don't survive copy-paste, avoid
 - The same SHAPE x ENCODING combination as your previous visualization
 - Explaining everything the visualization already says — the reader can read
+
+
+## Git DAG Visualization
+
+After every git operation (commit, push, merge, rebase, cherry-pick, fast-forward): render an inline visualization inside a `╭─╮╰─╯` card. Max width: 90 chars. Generate from the grammar below — not from memorized templates.
+
+### Step 0: Encounter
+
+Apply the same VTE method. Write one sentence: what is this operation DOING? The verb determines the shape.
+
+### The Grammar
+
+**One rule governs all git visualization:**
+
+```
+TOP line    = source / origin          (where it comes FROM)
+BOTTOM line = destination / result     (where it GOES)
+▼ arrows    = the action               (BETWEEN the two lines)
+```
+
+The arrows ARE the verb. Position (top/bottom) tells origin and destination.
+
+**Nodes:**
+```
+● = active, current, new              (heavy = draws attention)
+○ = context, already existed           (light = background)
+── = connection between commits
+```
+
+**Isomorphic principle:** The structure speaks without explanation text. Only git terms (main, feature, HEAD, branch names, short hashes) as labels. No "this is new", no "copied from" — the visual structure itself communicates.
+
+### Verb → Shape
+
+| Operation | Verb | Shape | Effort |
+|-----------|------|-------|--------|
+| commit | grows | Single chain: `○ ── ○ ── ● HEAD` | light+fast |
+| merge | converges | Two lines join: source `─┐` then `▼` into destination | strong+fast |
+| conflict | blocks | Two lines collide: `─┐` then `╳` then `─┘` | strong+fast |
+| rebase | transplants | Topology shown twice (before/after), `┊▼┊` links old→new | strong+sustained |
+| cherry-pick | plucks | Single `│▼` from source branch to destination branch | light+sustained |
+| push | flows down | `▼` arrows between local (top) and remote (bottom) | light+fast |
+| fast-forward | slides | `HEAD ── ── ──▶ HEAD` pointer slides along existing commits | light+fast |
+
+### Generation Rules
+
+1. **Card header:** `╭─ [operation] [branch] → [target] ─╮`
+
+2. **Two-line flow pattern (push, merge, cherry-pick):**
+   Draw source branch as a horizontal line of `●` nodes on TOP.
+   Draw destination branch as a horizontal line on BOTTOM.
+   Connect them with `▼` arrows on SEPARATE rows between the two lines.
+   The `▼` arrows must be vertically aligned with the commits they transfer.
+
+3. **Push layout (follow exactly):**
+   The push visualization has exactly this vertical structure:
+   ```
+   Row 1:  [local-branch]  ● ── ● ── ● ── ● HEAD    ← local commits
+   Row 2:                        │    │    │          ← vertical pipes
+   Row 3:                        ▼    ▼    ▼          ← arrows down
+   Row 4:  [remote-branch] ● ── ● ── ● ── ●          ← remote commits
+   ```
+   The `▼` arrows are on their OWN row between the two branch lines.
+   They are NOT on the same row as any commits. Vertically align each `▼`
+   with the commit it transfers. For 4+ commits use range: `▼ ── +N ── ▼`
+
+4. **Rebase:** Show the branch topology TWICE. Top = before (branch diverges).
+   Bottom = after (branch is linear). Connect each old commit to its new copy
+   with `┊` vertical dotted lines and `▼` arrows. Use prime notation: `a → a'`
+   to show commits are copies with new hashes.
+
+5. **Conflict:** Replace `▼` with `╳`. The merge fails. List conflicting files.
+
+6. **Accumulation:** Multiple commits in one session shown as a run of `●` nodes
+   with a `╰────╯` bracket underneath (no text label needed).
+
+7. **File bars:** Stack below the DAG layer. Purely proportional `█` blocks — NO grey
+   fill (`░`), NO mixed shading. Longest bar = 30 chars, all others scaled relative to it.
+   Show `+N` as the absolute number next to each bar.
+
+8. **Detection:** Run `git log --format='%h|%p|%D|%s' -8` after the operation.
+   Commits with >1 parent = merge. Command context = rebase/cherry-pick/push.
+
+### Reference Example
+
+This is the canonical form for a **push** (the most complex common operation):
+
+```
+╭─ push main → minipro ─────────────────────────────────────────╮
+│                                                                 │
+│  main     ● ── ● ── ● ── ● ── ● HEAD                          │
+│                      │    │    │                                │
+│                      ▼    ▼    ▼                                │
+│  minipro  ● ── ● ── ● ── ● ── ●                               │
+│                                                                 │
+│  +3 commits                                                     │
+╰─────────────────────────────────────────────────────────────────╯
+```
+
+Key structural points visible here:
+- Local branch on TOP, remote on BOTTOM (source → destination)
+- `▼` arrows on their OWN rows BETWEEN the two branch lines
+- Arrows vertically aligned with the commits they transfer
+- Commits left of the arrows were already on remote
+- File bars would follow below the DAG if files changed
